@@ -1,0 +1,42 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Цікаво знати | Історія</title>
+  <link rel="stylesheet" href="{% static 'blog/style.css' %}">
+</head>
+<body>
+
+  <header>
+    <div class="header-container">
+      <h2>РЛ</h2>
+      <nav>
+        <a href="{% url 'index' %}">Головна</a>
+        <a href="{% url 'places' %}" class="active">Історія</a>
+        <a href="{% url 'contacts' %}">Контакти</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1>Історія ліцею</h1>
+    <p>цікаві факти про розвиток Русанівського ліцею</p>
+
+    <div class="card-grid">
+      {% for post in posts %}
+      <article class="card">
+        <h3>{{ post.title }}</h3>
+        <p>{{ post.text }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Проєкт з інформатики. Русанівський ліцей.</p>
+  </footer>
+
+</body>
+</html>
